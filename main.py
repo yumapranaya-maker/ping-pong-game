@@ -28,12 +28,20 @@ class PlayerRacket(GameSprite):
         super().__init__(imagePath, width, height, x, y)
         self.speed = speed
 
-    def update(self):
+    def update_right(self):
         keys_pressed = key.get_pressed()
-        if keys_pressed[K_d] and self.rect.x < window_width - self.width:
-            self.rect.x += self.speed
-        if keys_pressed[K_a] and self.rect.x > 0:
-            self.rect.x -= self.speed
+        if keys_pressed[K_DOWN] and self.rect.bottom < window_height:
+            self.rect.y += self.speed
+        if keys_pressed[K_UP] and self.rect.y > 0:
+            self.rect.y -= self.speed
+    def update_left(self):
+        keys_pressed = key.get_pressed()
+        if keys_pressed[K_w] and self.rect.bottom < window_height:
+            self.rect.y += self.speed
+        if keys_pressed[K_s] and self.rect.y > 0:
+            self.rect.y -= self.speed
+Player_right = PlayerRacket('racket.png', 25, 65, window_width - 50, window_height//2, 10)
+Player_left= PlayerRacket('racket.png', 25, 65, 25, window_height//2, 10)
 
 font.init()
 fontstyle = font.SysFont('Arial', 20)
@@ -52,6 +60,16 @@ while run:
     for e in event.get():
         if e.type == QUIT:
             run = False
+    
+    if playing:
+        window.fill((209, 255, 251))
+
+        Player_left.reset()
+        Player_left.update_left()
+
+        Player_right.reset()
+        Player_right.update_right()
+
 
     display.update()
     clock.tick(FPS)
